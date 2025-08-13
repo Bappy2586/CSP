@@ -1,0 +1,538 @@
+  Old plan
+  
+  
+  // const parentData = [
+  //   { icon: compute, name: "Compute" },
+  //   { icon: storage, name: "Storage" },
+  //   { icon: database, name: "Database" },
+  //   { icon: networking, name: "Networking" },
+  // ];
+
+  // const allPlans = [
+  //   {
+  //     category: "Shared CPU",
+  //     parentCategory: "Compute",
+  //     title: "Shared CPU Pricing and Plans",
+  //     paragraph:
+  //       "Get reliable and affordable hosting with flexible Shared CPU plans.",
+  //     plans: [
+  //       {
+  //         ram: [4, 8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //         ssd: [80, 160, 320, 640],
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {},
+  //       dedicated: {
+  //         ramPricePerGB: 0.009,
+  //         vcpuPrice: 0.02,
+  //         ssdPricePerGB: 0.0005,
+  //       },
+  //     },
+  //     discount: {
+  //       monthly: 0.05,
+  //       yearly: 0.15,
+  //     },
+  //   },
+  //   {
+  //     category: "Dedicated CPU",
+  //     parentCategory: "Compute",
+  //     title: "Dedicated CPU Pricing and Plans",
+  //     paragraph:
+  //       "Get reliable performance and power for your applications with Dedicated CPU Plans.",
+
+  //     plans: [
+  //       {
+  //         ram: [4, 8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //         ssd: [80, 160, 320, 640],
+  //       },
+  //     ],
+  //     unitPrice: {
+  //       shared: {},
+  //       dedicated: {
+  //         ramPricePerGB: 0.009,
+  //         vcpuPrice: 0.02,
+  //         ssdPricePerGB: 0.0005,
+  //       },
+  //     },
+
+  //     discount: {
+  //       monthly: 0.05,
+  //       yearly: 0.15,
+  //     },
+  //   },
+  //   {
+  //     category: "Kubernetes",
+  //     parentCategory: "Compute",
+  //     title: "Kubernetes Pricing and Plans",
+  //     paragraph:
+  //       "Effortlessly manage your containerized apps. Simplify your deployment process today.",
+  //     plans: [
+  //       {
+  //         instanceType: [80, 160, 320, 640],
+  //         node: 1,
+  //         ram: [8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {
+  //         perInstancePrice: 0.007,
+  //         ramPricePerGB: 0.015,
+  //         perNode: 0.05,
+  //       },
+  //       dedicated: {
+  //         perInstancePrice: 0.007,
+  //         ramPricePerGB: 0.009,
+  //         perNode: 0.05,
+  //       },
+  //     },
+  //     discount: {
+  //       monthly: 0,
+  //       yearly: 0,
+  //     },
+  //   },
+  //   {
+  //     category: "Block Storage",
+  //     parentCategory: "Storage",
+  //     title: "Block Storage Pricing and Plans",
+  //     paragraph:
+  //       "Expand your storage with flexible and reliable block storage plans.",
+  //     plans: [
+  //       {
+  //         storageSize: 1000,
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {},
+  //       dedicated: {
+  //         perStoragePrice: 5,
+  //       },
+  //     },
+
+  //     discount: {
+  //       monthly: 0,
+  //       yearly: 0,
+  //     },
+  //   },
+
+  //   {
+  //     category: "Archive Storage",
+  //     parentCategory: "Storage",
+  //     title: "Archive Storage Pricing and Plans",
+  //     paragraph:
+  //       "Store your data safely and affordably with our Archive Plans.",
+  //     plans: [
+  //       {
+  //         storageSize: 1000,
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {},
+  //       dedicated: {
+  //         perStoragePrice: 3,
+  //       },
+  //     },
+
+  //     discount: {
+  //       monthly: 0,
+  //       yearly: 0,
+  //     },
+  //   },
+
+  //   {
+  //     category: "MySQL",
+  //     parentCategory: "Database",
+  //     title: "MySQL Database Pricing and Plans",
+  //     paragraph:
+  //       "Manage your data easily with flexible MySQL plans that grow with your business.",
+  //     plans: [
+  //       {
+  //         instanceType: [80, 160, 320, 640],
+  //         node: 1,
+  //         ram: [8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {
+  //         perInstancePrice: 0.005,
+  //         ramPricePerGB: 0.049,
+  //         vcpuPrice: 0.02,
+  //         perNode: 0.05,
+  //       },
+  //       dedicated: {
+  //         perInstancePrice: 0.006,
+  //         ramPricePerGB: 0.009,
+  //         vcpuPrice: 0.12,
+  //         perNode: 0.05,
+  //       },
+  //     },
+  //     discount: {
+  //       monthly: 0.05,
+  //       yearly: 0.15,
+  //     },
+  //   },
+
+  //   {
+  //     category: "PostGreSQL",
+  //     parentCategory: "Database",
+  //     title: "PostGreSQL Database Pricing and Plans",
+  //     paragraph: "Upgrade to the best database plans with PostGreSQL.",
+  //     plans: [
+  //       {
+  //         instanceType: [80, 160, 320, 640],
+  //         node: 1,
+  //         ram: [8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //       },
+  //     ],
+
+  //     unitPrice: {
+  //       shared: {
+  //         perInstancePrice: 0.002,
+  //         ramPricePerGB: 0.009,
+  //         vcpuPrice: 0.02,
+  //         perNode: 0.05,
+  //       },
+  //       dedicated: {
+  //         perInstancePrice: 0.003,
+  //         ramPricePerGB: 0.009,
+
+  //         vcpuPrice: 0.04,
+  //         perNode: 0.05,
+  //       },
+  //     },
+  //     discount: {
+  //       monthly: 0.05,
+  //       yearly: 0.15,
+  //     },
+  //   },
+
+  //   {
+  //     category: "Load Balancer",
+  //     parentCategory: "Networking",
+  //     title: "LoadBalancer Pricing and Plans",
+  //     paragraph:
+  //       "Keep your servers running smoothly with our Load Balancer Plans.",
+  //     plans: [
+  //       {
+  //         ram: [4, 8, 16, 32, 64],
+  //         vcpu: [4, 8, 16, 32],
+  //         ssd: [80, 160, 320, 640],
+  //       },
+  //     ],
+  //     unitPrice: {
+  //       shared: {
+  //         ramPricePerGB: 0.079,
+  //         vcpuPrice: 0.02,
+  //         ssdPricePerGB: 0.0005,
+  //       },
+  //       dedicated: {
+  //         ramPricePerGB: 0.049,
+  //         vcpuPrice: 0.02,
+  //         ssdPricePerGB: 0.0005,
+  //       },
+  //     },
+
+  //     discount: {
+  //       monthly: 0,
+  //       yearly: 0,
+  //     },
+  //   },
+  // ];
+
+
+
+new plans
+
+
+ const plans = [
+    {
+      name: "Compute",
+      // icon: "https://csp.com/com_icom.png",
+      icon: compute,
+
+      categories: [
+        {
+          name: "Shared CPU",
+
+          title: "Shared CPU Pricing and Plans",
+
+          paragraph:
+            "Get reliable and affordable hosting with flexible Shared CPU plans.",
+
+          plans: [
+            {
+              ram: [4, 8, 16, 32, 64],
+
+              vcpu: [4, 8, 16, 32],
+
+              ssd: [80, 160, 320, 640],
+            },
+          ],
+
+          unitPrice: {
+            shared: {},
+
+            dedicated: {
+              ramPricePerGB: 0.009,
+
+              vcpuPrice: 0.02,
+
+              ssdPricePerGB: 0.0005,
+            },
+          },
+
+          discount: {
+            monthly: 0.05,
+
+            yearly: 0.15,
+          },
+        },
+
+        {
+          name: "Dedicated CPU",
+          title: "Dedicated CPU Pricing and Plans",
+          paragraph:
+            "Get reliable performance and power for your applications with Dedicated CPU Plans.",
+
+          plans: [
+            {
+              ram: [4, 8, 16, 32, 64],
+              vcpu: [4, 8, 16, 32],
+              ssd: [80, 160, 320, 640],
+            },
+          ],
+          unitPrice: {
+            shared: {},
+            dedicated: {
+              ramPricePerGB: 0.009,
+              vcpuPrice: 0.02,
+              ssdPricePerGB: 0.0005,
+            },
+          },
+
+          discount: {
+            monthly: 0.05,
+            yearly: 0.15,
+          },
+        },
+
+        {
+          name: "Kubernetes",
+          title: "Kubernetes Pricing and Plans",
+          paragraph:
+            "Effortlessly manage your containerized apps. Simplify your deployment process today.",
+
+          plans: [
+            {
+              instanceType: [80, 160, 320, 640],
+              node: 1,
+              ram: [8, 16, 32, 64],
+              vcpu: [4, 8, 16, 32],
+            },
+          ],
+
+          unitPrice: {
+            shared: {
+              perInstancePrice: 0.007,
+              ramPricePerGB: 0.015,
+              perNode: 0.05,
+            },
+            dedicated: {
+              perInstancePrice: 0.007,
+              ramPricePerGB: 0.009,
+              perNode: 0.05,
+            },
+          },
+          discount: {
+            monthly: 0,
+            yearly: 0,
+          },
+        },
+      ],
+    },
+
+    {
+      name: "Storage",
+      icon: storage,
+      // icon: "https://csp.com/com_icom.png",
+
+      categories: [
+        {
+          name: "Block Storage",
+          title: "Block Storage Pricing and Plans",
+          paragraph:
+            "Expand your storage with flexible and reliable block storage plans.",
+
+          plans: [
+            {
+              storageSize: 1000,
+            },
+          ],
+
+          unitPrice: {
+            shared: {},
+            dedicated: {
+              perStoragePrice: 5,
+            },
+          },
+
+          discount: {
+            monthly: 0,
+            yearly: 0,
+          },
+        },
+
+        {
+          name: "Archive Storage",
+          title: "Archive Storage Pricing and Plans",
+          paragraph:
+            "Store your data safely and affordably with our Archive Plans.",
+
+          plans: [
+            {
+              storageSize: 1000,
+            },
+          ],
+
+          unitPrice: {
+            shared: {},
+            dedicated: {
+              perStoragePrice: 3,
+            },
+          },
+
+          discount: {
+            monthly: 0,
+            yearly: 0,
+          },
+        },
+      ],
+    },
+
+    {
+      name: "Database",
+      icon: database,
+      // icon: "https://csp.com/com_icom.png",
+
+      categories: [
+        {
+          name: "MySQL",
+          title: "Block Storage Pricing and Plans",
+          paragraph:
+            "Expand your storage with flexible and reliable block storage plans.",
+
+          plans: [
+            {
+              instanceType: [80, 160, 320, 640],
+              node: 1,
+              ram: [8, 16, 32, 64],
+              vcpu: [4, 8, 16, 32],
+            },
+          ],
+
+          unitPrice: {
+            shared: {
+              perInstancePrice: 0.005,
+              ramPricePerGB: 0.049,
+              vcpuPrice: 0.02,
+              perNode: 0.05,
+            },
+            dedicated: {
+              perInstancePrice: 0.006,
+              ramPricePerGB: 0.009,
+              vcpuPrice: 0.12,
+              perNode: 0.05,
+            },
+          },
+          discount: {
+            monthly: 0.05,
+            yearly: 0.15,
+          },
+        },
+
+        {
+          name: "PostGreSQL",
+          title: "PostGreSQL Database Pricing and Plans",
+          paragraph: "Upgrade to the best database plans with PostGreSQL.",
+
+          plans: [
+            {
+              instanceType: [80, 160, 320, 640],
+              node: 1,
+              ram: [8, 16, 32, 64],
+              vcpu: [4, 8, 16, 32],
+            },
+          ],
+
+          unitPrice: {
+            shared: {
+              perInstancePrice: 0.002,
+              ramPricePerGB: 0.009,
+              vcpuPrice: 0.02,
+              perNode: 0.05,
+            },
+            dedicated: {
+              perInstancePrice: 0.003,
+              ramPricePerGB: 0.009,
+
+              vcpuPrice: 0.04,
+              perNode: 0.05,
+            },
+          },
+          discount: {
+            monthly: 0.05,
+            yearly: 0.15,
+          },
+        },
+      ],
+    },
+
+    {
+      name: "Networking",
+      icon: networking,
+      // icon: "https://csp.com/com_icom.png",
+
+      categories: [
+        {
+          name: "Load Balancer",
+          title: "LoadBalancer Pricing and Plans",
+          paragraph:
+            "Keep your servers running smoothly with our Load Balancer Plans.",
+          plans: [
+            {
+              ram: [4, 8, 16, 32, 64],
+              vcpu: [4, 8, 16, 32],
+              ssd: [80, 160, 320, 640],
+            },
+          ],
+          unitPrice: {
+            shared: {
+              ramPricePerGB: 0.079,
+              vcpuPrice: 0.02,
+              ssdPricePerGB: 0.0005,
+            },
+            dedicated: {
+              ramPricePerGB: 0.049,
+              vcpuPrice: 0.02,
+              ssdPricePerGB: 0.0005,
+            },
+          },
+
+          discount: {
+            monthly: 0,
+            yearly: 0,
+          },
+        },
+      ],
+    },
+  ];

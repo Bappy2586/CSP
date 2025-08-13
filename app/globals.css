@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@plugin "daisyui";
+
+
+:root {
+  --color-primary: #d331e6;
+  --color-secondary: #ED69FF;
+  --color-accent: #1DA4F2;
+  --color-warning: #fa5e07;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+
+@theme {
+  --breakpoint-sm: 650px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+}
+
+.container {
+  @apply w-full mx-auto px-2 xl:px-0  md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1200px];
+}
+
+h1 {
+  font-family: 'Inter', sans-serif;
+}
+h1 {
+  @apply text-3xl  md:text-4xl lg:text-5xl font-semibold lg:leading-[63.8px] tracking-wide ;
+}
+
+h2 {
+  @apply text-2xl md:text-3xl lg:text-[40px] font-bold;
+}
+
+.link-hover-effect {
+  @apply hover:text-primary transition duration-200 cursor-pointer ease-linear hover:shadow-none;
+}
+
+.outline-button {
+  @apply cursor-pointer bg-transparent outline-1 outline-primary rounded hover:bg-primary
+  hover:text-white transition duration-200 delay-75 ease-in-out p-2 px-3;
+}
+
+.primary-button {
+  @apply px-3 bg-primary rounded hover:bg-secondary text-white transition duration-500 delay-75 ease-in-out p-2 cursor-pointer ;
+}
+
+.transform-business-button {
+  @apply p-3 text-white bg-black hover:shadow-[-7px_8px_7px_1px_rgba(0,_0,_0,_0.1)] text-center  transition-shadow duration-300 hover:shadow-gray-500/40 rounded cursor-pointer;
+}
+/* Service Card Section start*/
+.card-bg-image {
+  background-image: url("../assets/images/Service/CardBgImage.png");
+  background-size: cover;
+}
+
+/* Service Card Section end*/
+
+.bg-hero-gradient {
+  @apply absolute inset-0 bg-gradient-to-tr from-[#0834A5]/80 via-[#2E64ED]/80 to-[#B38CF5]/80 h-screen w-full;
+}
+
+
+.plan-bg-gradient {
+  @apply bg-gradient-to-b from-[#E4EEFC] to-[#F2E4FF];
+}
+
+.pricing-plan-btn {
+  @apply bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900 cursor-pointer transition duration-200 delay-75 ease-in;
+}
+
+
+
+/* Webkit (Chrome, Safari) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  background: #999da3; /* Blue thumb */
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: #d9dbdf; /* Blue thumb */
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+
+
